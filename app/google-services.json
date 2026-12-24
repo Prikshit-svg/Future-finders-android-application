@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "426619859047",
+    "project_id": "future-finders-app-1fa15",
+    "storage_bucket": "future-finders-app-1fa15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:426619859047:android:44ca93a861c1320ea864c2",
+        "android_client_info": {
+          "package_name": "com.futurefinders.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "426619859047-jmju8kci3qkqok1l6f3r3jej597718dq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.futurefinders.app",
+            "certificate_hash": "81f13caa58d1a56cadcc9a22db9b49b481a77a38"
+          }
+        },
+        {
+          "client_id": "426619859047-h0473vdh8efadocrdmsav2t2u1fmmlcd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDViVAU0Ws0s3vIQZs0uNf_-7KR1YiOQCs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "426619859047-h0473vdh8efadocrdmsav2t2u1fmmlcd.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

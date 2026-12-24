@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash Screen Theme -->
+    <style name="Theme.FutureFinders.Splash" parent="Theme.SplashScreen">
+        <!-- Background color of the system splash screen -->
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <!-- App icon or logo displayed in the center -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/gemini_generated_image_copy</item>
+        <!-- The theme your app switches to once the splash finishes -->
+        <item name="postSplashScreenTheme">@style/Theme.AppCompat.NoActionBar</item>
+    </style>
+</resources>
