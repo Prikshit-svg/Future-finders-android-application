@@ -11,18 +11,23 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import com.futurefinders.app.core.navigation.AppDestinations
+import com.futurefinders.app.features.admin.presentation.CreateFacultyDialog
 import com.futurefinders.app.features.auth.data.GoogleAuthClient
 import com.futurefinders.app.features.auth.domain.SessionUiState
 import com.futurefinders.app.features.auth.presentation.AdminLoginScreen
 import com.futurefinders.app.features.auth.presentation.AuthViewModel
+import com.futurefinders.app.features.auth.presentation.AdminVm
+import com.futurefinders.app.features.auth.presentation.DisplayUsers
 import com.futurefinders.app.features.auth.presentation.EmailVerificationScreen
 import com.futurefinders.app.features.auth.presentation.FacultyLoginScreen
 import com.futurefinders.app.features.auth.presentation.ForgotPasswordScreen
@@ -32,13 +37,16 @@ import com.futurefinders.app.features.auth.presentation.SessionViewModel
 import com.futurefinders.app.features.auth.presentation.StudentLoginScreen
 import com.futurefinders.app.features.auth.presentation.StudentLoginVm
 import com.futurefinders.app.features.auth.presentation.StudentSignUpScreen
+import com.futurefinders.app.features.home.AdminDashboardScreen
 import com.futurefinders.app.features.home.HomeScreen
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.collectAsState
+import com.futurefinders.app.features.auth.presentation.DisplayFaculty
 
 @Composable
-fun Navigation(modifier: Modifier= Modifier,vm: StudentLoginVm,authViewModel: AuthViewModel,
-               googleAuthClient: GoogleAuthClient,context: Context,activity: Activity,
-               sessionViewModel: SessionViewModel
+fun Navigation(modifier: Modifier= Modifier, vm: StudentLoginVm, authViewModel: AuthViewModel,
+               googleAuthClient: GoogleAuthClient, context: Context, activity: Activity,
+               sessionViewModel: SessionViewModel, adminVm: AdminVm
 ){
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
@@ -212,10 +220,22 @@ fun Navigation(modifier: Modifier= Modifier,vm: StudentLoginVm,authViewModel: Au
         }
 
         composable(AppDestinations.AdminHome.route){
-            RoleDashboard("Admin Dashboard") {
+            AdminDashboardScreen(vm.aEmailState.collectAsStateWithLifecycle().value, onSignOut = {
                 authViewModel.resetState()
                 sessionViewModel.logout()
-            }
+            }, onCreateFaculty = {
+                navController.navigate(AppDestinations.CreateFaculty.route)
+            },
+                onAssignCourses ={
+
+navController.navigate(AppDestinations.AssignCourse.route)
+                }, onViewUsers = {
+navController.navigate(AppDestinations.DisplayUsers.route)
+                },
+onViewFaculty = {
+    navController.navigate(AppDestinations.FacultyList.route)
+}
+                )
         }
 
         composable(AppDestinations.Home.route){
@@ -224,6 +244,32 @@ fun Navigation(modifier: Modifier= Modifier,vm: StudentLoginVm,authViewModel: Au
                     authViewModel.resetState()
                     sessionViewModel.logout()
                 })
+        }
+        dialog(
+            route = AppDestinations.CreateFaculty.route,
+            dialogProperties = DialogProperties(
+                dismissOnBackPress = false,
+                dismissOnClickOutside = false
+            )
+        ) {
+            CreateFacultyDialog(
+                viewModel = adminVm,
+                onDismiss = { navController.popBackStack() }
+            )
+        }
+
+        composable(AppDestinations.DisplayUsers.route){
+LaunchedEffect(Unit) {
+    adminVm.getUsers()
+}
+            DisplayUsers(adminVm.users.collectAsStateWithLifecycle().value)
+        }
+        composable(AppDestinations.FacultyList.route){
+            LaunchedEffect(Unit) {
+                adminVm.getFacultyUsers(context)
+            }
+            DisplayFaculty(adminVm.faculty.collectAsStateWithLifecycle().value)
+
         }
 
     }

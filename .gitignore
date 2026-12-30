@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Installed libraries, debug logs and local archives
+node_modules/
+*.log
+backend.zip

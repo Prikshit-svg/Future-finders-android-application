@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isActive() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isActive == true;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.get('role', '') == 'admin' && isActive();
+    }
+    function isFaculty() {
+      return signedIn() && request.auth.token.get('role', '') == 'faculty' && isActive();
+    }
+
+    match /users/{uid} {
+      allow get: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.auth.token.get('role', 'student') == 'student'
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'role', 'isActive', 'createdAt'])
+        && request.resource.data.keys().hasAll(['uid', 'email', 'role', 'isActive', 'createdAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'student'
+        && request.resource.data.isActive == true
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    match /faculty/{uid} {
+      allow read: if isAdmin() || (isFaculty() && request.auth.uid == uid);
+      allow write: if false;
+    }
+
+    match /adminLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+  }
+}
