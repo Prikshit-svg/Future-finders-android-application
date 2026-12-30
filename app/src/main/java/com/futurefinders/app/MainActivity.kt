@@ -7,17 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 
 import com.futurefinders.app.core.theme.FutureFindersTheme
 import com.futurefinders.app.features.auth.data.GoogleAuthClient
 import com.futurefinders.app.features.auth.presentation.AuthViewModel
+import com.futurefinders.app.features.auth.presentation.AdminVm
 import com.futurefinders.app.features.auth.presentation.SessionViewModel
 import com.futurefinders.app.features.auth.presentation.StudentLoginVm
 import com.futurefinders.app.features.splash.presentation.SplashViewModel
@@ -49,6 +45,7 @@ class MainActivity : ComponentActivity() {
                     val context=applicationContext
                     val activity=this
                     val sessionViewModel: SessionViewModel = koinViewModel()
+                    val adminVm: AdminVm = koinViewModel()
                     Navigation(
                         modifier = Modifier.padding(innerPadding),
                         vm,
@@ -56,7 +53,8 @@ class MainActivity : ComponentActivity() {
                         googleAuthClient = googleAuthClient,
                         context = context,
                         activity = activity,
-                        sessionViewModel = sessionViewModel
+                        sessionViewModel = sessionViewModel,
+                        adminVm = adminVm
                     )
                 }
             }

@@ -113,4 +113,6 @@ dependencies {
         "com.google.android.libraries.identity.googleid:googleid:1.2.1"
     )
 
+    implementation("com.google.firebase:firebase-functions")
+
 }

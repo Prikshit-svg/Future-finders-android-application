@@ -9,7 +9,8 @@ import com.google.firebase.auth.FirebaseUser
 import kotlinx.coroutines.flow.Flow
 
 class AuthRepositoryImpl (
-    private val dataSource: FirebaseAuthDataSource
+    private val dataSource: FirebaseAuthDataSource,
+    private val profiles: UserProfileDataSource? = null
 ) : AuthRepository {
     override fun authChanges(): Flow<String?>  = dataSource.authStateChanges()
 

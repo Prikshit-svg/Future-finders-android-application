@@ -98,16 +98,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.futurefinders.app.R
+import com.futurefinders.app.core.theme.Navy
+import com.futurefinders.app.core.theme.NavyDark
+import com.futurefinders.app.core.theme.Orange
+import com.futurefinders.app.core.theme.ScrollTopRed
+import com.futurefinders.app.core.theme.WhatsAppGreen
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-// ---------- Brand colours (taken from the website) ----------
-private val Navy = Color(0xFF0B3A8C)
-private val NavyDark = Color(0xFF071F4D)
-private val Orange = Color(0xFFF58220)
-private val WhatsAppGreen = Color(0xFF25D366)
-private val ScrollTopRed = Color(0xFFE8344A)
+
 
 // ---------- Data ----------
 private data class NavItem(val label: String, val icon: ImageVector)
